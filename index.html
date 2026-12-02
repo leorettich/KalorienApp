@@ -1,31 +1,204 @@
-<!doctype html>
+from pathlib import Path
+
+html = r'''<!doctype html>
 <html lang="de">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#F6F3EA" />
-    <title>Tellerblick – Kalorien per Kamera erfassen</title>
-    <meta
-      name="description"
-      content="Tellerblick schätzt Kalorien und Makros direkt vom Foto deines Essens und führt dein Tagesprotokoll."
-    />
-    <meta property="og:title" content="Tellerblick – Kalorien per Kamera" />
-    <meta
-      property="og:description"
-      content="Foto machen, Portionen prüfen, Kalorien im Tagebuch speichern."
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://api.fontshare.com" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap"
-      rel="stylesheet"
-    />
-    
-    
-  <script>window.__TB_STANDALONE = true;</script>
-<style>*,:before,:after{--tw-border-spacing-x: 0;--tw-border-spacing-y: 0;--tw-translate-x: 0;--tw-translate-y: 0;--tw-rotate: 0;--tw-skew-x: 0;--tw-skew-y: 0;--tw-scale-x: 1;--tw-scale-y: 1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness: proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width: 0px;--tw-ring-offset-color: #fff;--tw-ring-color: rgb(59 130 246 / .5);--tw-ring-offset-shadow: 0 0 #0000;--tw-ring-shadow: 0 0 #0000;--tw-shadow: 0 0 #0000;--tw-shadow-colored: 0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x: 0;--tw-border-spacing-y: 0;--tw-translate-x: 0;--tw-translate-y: 0;--tw-rotate: 0;--tw-skew-x: 0;--tw-skew-y: 0;--tw-scale-x: 1;--tw-scale-y: 1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness: proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width: 0px;--tw-ring-offset-color: #fff;--tw-ring-color: rgb(59 130 246 / .5);--tw-ring-offset-shadow: 0 0 #0000;--tw-ring-shadow: 0 0 #0000;--tw-shadow: 0 0 #0000;--tw-shadow-colored: 0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }*,:before,:after{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}:before,:after{--tw-content: ""}html,:host{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:var(--font-sans);font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--font-mono);font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dl,dd,h1,h2,h3,h4,h5,h6,hr,figure,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}ol,ul,menu{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}button,[role=button]{cursor:pointer}:disabled{cursor:default}img,svg,video,canvas,audio,iframe,embed,object{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}*{--tw-border-opacity: 1;border-color:hsl(var(--border) / var(--tw-border-opacity, 1))}html{-webkit-text-size-adjust:none;-moz-text-size-adjust:none;text-size-adjust:none}body{--tw-bg-opacity: 1;background-color:hsl(var(--background) / var(--tw-bg-opacity, 1));font-family:var(--font-sans);--tw-text-opacity: 1;color:hsl(var(--foreground) / var(--tw-text-opacity, 1));-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;min-height:100dvh;line-height:1.55;background-image:radial-gradient(120% 80% at 100% 0%,hsl(72 60% 80% / .35),transparent 60%),radial-gradient(90% 60% at 0% 8%,hsl(150 30% 80% / .25),transparent 55%);background-attachment:fixed}h1,h2,h3{line-height:1.1;text-wrap:balance}:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:2px}input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}.container{width:100%}@media(min-width:640px){.container{max-width:640px}}@media(min-width:768px){.container{max-width:768px}}@media(min-width:1024px){.container{max-width:1024px}}@media(min-width:1280px){.container{max-width:1280px}}@media(min-width:1536px){.container{max-width:1536px}}.panel{border-radius:1rem;border-width:1px;--tw-bg-opacity: 1;background-color:hsl(var(--card) / var(--tw-bg-opacity, 1));--tw-text-opacity: 1;color:hsl(var(--card-foreground) / var(--tw-text-opacity, 1));border-color:hsl(var(--card-border));box-shadow:var(--shadow-sm)}.eyebrow{font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:hsl(var(--muted-foreground))}.numeric{font-family:var(--font-serif);font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1}.scan-frame{position:relative;border-radius:1rem;background:linear-gradient(180deg,#f3f7f5,#faf8f5)}.scan-frame:before,.scan-frame:after{content:"";position:absolute;width:26px;height:26px;border:2px solid hsl(var(--primary) / .55);pointer-events:none}.scan-frame:before{top:14px;left:14px;border-right:none;border-bottom:none;border-top-left-radius:8px}.scan-frame:after{bottom:14px;right:14px;border-left:none;border-top:none;border-bottom-right-radius:8px}.scan-line{position:absolute;left:8%;right:8%;height:2px;border-radius:999px;background:linear-gradient(90deg,transparent,hsl(var(--lime)),transparent);animation:scan-sweep 2.4s cubic-bezier(.45,0,.55,1) infinite}@keyframes scan-sweep{0%{top:12%;opacity:0}10%{opacity:1}90%{opacity:1}to{top:86%;opacity:0}}@keyframes rise{0%{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}.rise{animation:rise .38s cubic-bezier(.16,1,.3,1) both}@media(prefers-reduced-motion:reduce){.scan-line,.rise{animation:none}}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.visible{visibility:visible}.invisible{visibility:hidden}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.-inset-4{inset:-1rem}.inset-0{inset:0}.inset-x-0{left:0;right:0}.inset-y-0{top:0;bottom:0}.-bottom-12{bottom:-3rem}.-left-12{left:-3rem}.-right-12{right:-3rem}.-top-12{top:-3rem}.bottom-0{bottom:0}.left-0{left:0}.left-1{left:.25rem}.left-1\/2{left:50%}.left-2{left:.5rem}.left-3{left:.75rem}.left-\[50\%\]{left:50%}.right-0{right:0}.right-0\.5{right:.125rem}.right-1{right:.25rem}.right-2{right:.5rem}.right-3{right:.75rem}.right-4{right:1rem}.top-0{top:0}.top-0\.5{top:.125rem}.top-1\.5{top:.375rem}.top-1\/2{top:50%}.top-2{top:.5rem}.top-3\.5{top:.875rem}.top-4{top:1rem}.top-\[1px\]{top:1px}.top-\[50\%\]{top:50%}.top-\[60\%\]{top:60%}.top-full{top:100%}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-50{z-index:50}.z-\[100\]{z-index:100}.z-\[1\]{z-index:1}.-mx-1{margin-left:-.25rem;margin-right:-.25rem}.mx-2{margin-left:.5rem;margin-right:.5rem}.mx-3\.5{margin-left:.875rem;margin-right:.875rem}.mx-4{margin-left:1rem;margin-right:1rem}.mx-auto{margin-left:auto;margin-right:auto}.my-0\.5{margin-top:.125rem;margin-bottom:.125rem}.my-1{margin-top:.25rem;margin-bottom:.25rem}.-ml-4{margin-left:-1rem}.-mt-4{margin-top:-1rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-4{margin-bottom:1rem}.ml-1{margin-left:.25rem}.ml-auto{margin-left:auto}.mr-2{margin-right:.5rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-to
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17251f">
+<title>WALDZEIT — A quiet place to focus</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap');
+:root{--ivory:#f2ead8;--soft:#c9cbb9;--gold:#d8c49a;--glass:rgba(18,30,26,.42);--edge:rgba(245,239,220,.2)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#182820;color:var(--ivory);font-family:'DM Sans',sans-serif}
+#world{position:fixed;inset:0;z-index:0}#world canvas{display:block;width:100%;height:100%}
+.shade{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(8,18,16,.22),transparent 25%,transparent 65%,rgba(6,16,13,.28)),radial-gradient(ellipse at 50% 45%,transparent 35%,rgba(6,14,12,.3) 100%)}
+header{position:fixed;z-index:3;top:28px;left:34px;right:34px;display:flex;align-items:flex-start;justify-content:space-between;pointer-events:none}
+.logo{pointer-events:auto;font:600 25px 'Playfair Display',serif;letter-spacing:.5px;text-shadow:0 3px 20px #111}.logo span{display:block;font:10px 'DM Sans';letter-spacing:3.2px;text-transform:uppercase;color:#d4d4c3;margin-top:3px}
+.header-right{display:flex;align-items:center;gap:8px;pointer-events:auto}
+.chip{border:1px solid var(--edge);background:rgba(17,31,26,.35);backdrop-filter:blur(16px);color:#f2ead8;border-radius:30px;padding:9px 13px;font:11px 'DM Sans';cursor:pointer;transition:.3s}
+.chip:hover,.chip.active{background:rgba(226,213,177,.2);border-color:rgba(245,239,220,.5)}
+#weatherLabel{font-size:11px;color:#e3ddc9;letter-spacing:1px;margin-right:8px;text-shadow:0 2px 8px #111}
+main{position:fixed;z-index:3;left:50%;top:48%;transform:translate(-50%,-50%);width:min(410px,calc(100vw - 30px));text-align:center}
+.timer{position:relative;padding:28px 30px 24px;border:1px solid rgba(246,239,216,.27);border-radius:26px;background:linear-gradient(145deg,rgba(28,42,35,.53),rgba(17,29,25,.38));backdrop-filter:blur(17px);box-shadow:0 25px 100px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.13);transition:transform .65s cubic-bezier(.2,.8,.2,1),box-shadow .65s}
+.timer.bump{transform:translateY(-7px) scale(1.015);box-shadow:0 30px 100px rgba(0,0,0,.32),0 0 45px rgba(219,201,156,.16)}
+.kicker{font-size:9px;text-transform:uppercase;letter-spacing:4px;color:#d7d4c0}
+.time{font-size:clamp(64px,11vw,86px);font-weight:400;letter-spacing:-5px;line-height:1.15;font-variant-numeric:tabular-nums;margin:13px 0 5px;text-shadow:0 4px 28px rgba(0,0,0,.28)}
+.message{font-size:11px;color:#d1d1c1;letter-spacing:.3px;min-height:17px}
+.track{height:2px;background:rgba(255,255,255,.17);margin:22px 4px 19px;border-radius:3px;overflow:hidden}
+.track i{display:block;width:0;height:100%;background:linear-gradient(90deg,#b7c5a4,#f0d9a6);box-shadow:0 0 14px #ead6a9;transition:width .4s linear}
+.actions{display:flex;justify-content:center;align-items:center;gap:10px}
+button{font-family:inherit}
+.primary{min-width:132px;border:0;border-radius:30px;background:linear-gradient(135deg,#eee2c4,#d2c19a);color:#25382e;padding:13px 26px;font-size:11px;font-weight:700;letter-spacing:1.5px;cursor:pointer;box-shadow:0 7px 25px rgba(0,0,0,.2);transition:.2s}
+.primary:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.round{width:42px;height:42px;border-radius:50%;border:1px solid var(--edge);background:rgba(255,255,255,.08);color:#f2ead8;font-size:18px;cursor:pointer;transition:.2s}.round:hover{background:rgba(255,255,255,.19)}
+.presets{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:19px}
+.preset{border:1px solid rgba(255,255,255,.17);background:rgba(255,255,255,.055);color:#e6e1d1;border-radius:20px;padding:7px 11px;font-size:10px;cursor:pointer;transition:.2s}
+.preset.active{background:rgba(224,207,166,.2);border-color:rgba(235,220,183,.55)}
+footer{position:fixed;z-index:3;bottom:25px;left:0;right:0;text-align:center;color:#e2dece;font-size:9px;letter-spacing:2.5px;text-shadow:0 2px 12px #111;pointer-events:none}
+footer span{opacity:.55;margin:0 7px}
+#sound{position:fixed;z-index:4;bottom:18px;right:24px}
+#sound button{font-size:10px}
+#finish{position:fixed;z-index:5;inset:0;display:grid;place-items:center;background:rgba(15,28,23,0);pointer-events:none;opacity:0;transition:opacity 1s}
+#finish.show{opacity:1;background:rgba(15,28,23,.18)}
+.finish-card{font:500 clamp(26px,5vw,44px) 'Playfair Display';text-align:center;text-shadow:0 5px 35px #0a1711;transform:translateY(15px);transition:transform 1s}
+#finish.show .finish-card{transform:translateY(0)}
+.finish-card small{display:block;font:10px 'DM Sans';letter-spacing:4px;text-transform:uppercase;margin-top:13px;color:#e0d9c4}
+@media(max-width:650px){header{top:16px;left:15px;right:15px}.logo{font-size:21px}.header-right{gap:4px}.chip{padding:8px 9px;font-size:10px}#weatherLabel{display:none}main{top:48%}.timer{padding:25px 17px 21px}.time{letter-spacing:-3px}footer{bottom:15px;font-size:8px;letter-spacing:1.6px}#sound{bottom:9px;right:10px}}
+</style>
+</head>
+<body>
+<div id="world"></div><div class="shade"></div>
+<header>
+ <div class="logo">Waldzeit<span>ein ruhiger ort für deinen fokus</span></div>
+ <div class="header-right">
+  <span id="weatherLabel">✦ KLARE LUFT</span>
+  <button class="chip active" data-weather="auto">Auto</button>
+  <button class="chip" data-weather="rain">Regen</button>
+  <button class="chip" data-weather="snow">Schnee</button>
+  <button class="chip" data-weather="clear">Klar</button>
+ </div>
+</header>
+<main>
+ <section class="timer" id="timerCard">
+  <div class="kicker">take a breath · find your pace</div>
+  <div class="time" id="display">25:00</div>
+  <div class="message" id="message">Die Welt darf kurz warten.</div>
+  <div class="track"><i id="progress"></i></div>
+  <div class="actions">
+   <button class="round" id="reset" title="Zurücksetzen">↺</button>
+   <button class="primary" id="start">FOKUS STARTEN</button>
+   <button class="round" id="finishEarly" title="Beenden">✧</button>
+  </div>
+  <div class="presets">
+   <button class="preset active" data-min="25">25 min Fokus</button>
+   <button class="preset" data-min="5">5 min Pause</button>
+   <button class="preset" data-min="15">15 min Lesen</button>
+   <button class="preset" data-min="45">45 min Deep Work</button>
+  </div>
+ </section>
+</main>
+<footer>THE FOREST IS YOURS <span>·</span> BREATHE IN <span>·</span> SLOW DOWN</footer>
+<div id="sound"><button class="chip" id="motion">Ⅱ Bewegung pausieren</button></div>
+<div id="finish"><div class="finish-card">Wunderschön gemacht.<small>Dein Moment gehört dir.</small></div></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const host=document.querySelector('#world');
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;host.appendChild(renderer.domElement);
+
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x9aaca4);scene.fog=new THREE.FogExp2(0x9aaca4,.012);
+const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,500);
+camera.position.set(0,7.8,25);camera.lookAt(0,4,-18);
+const hemi=new THREE.HemisphereLight(0xc8d8d1,0x263a2d,2.0);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xffdfb1,3.0);sun.position.set(-25,35,15);scene.add(sun);
+const fill=new THREE.DirectionalLight(0xa6c8c8,.8);fill.position.set(25,18,-20);scene.add(fill);
+
+const mat=(color,rough=.9,extra={})=>new THREE.MeshStandardMaterial({color,roughness:rough,...extra});
+const groundMat=mat(0x405c43),pineMats=[mat(0x203e31),mat(0x294a38),mat(0x345640),mat(0x3c6047)];
+const trunkMat=mat(0x493c2d),rockMat=mat(0x59645b),waterMat=new THREE.MeshPhysicalMaterial({color:0x477b7b,roughness:.2,metalness:.18,transparent:true,opacity:.91,clearcoat:1,clearcoatRoughness:.12});
+const world=new THREE.Group();scene.add(world);
+function terrainHeight(x,z){return .18*Math.sin(x*.17+z*.09)+.22*Math.cos(z*.21-x*.12)+.12*Math.sin(x*.4+z*.32)}
+// rolling valley floor
+const groundGeo=new THREE.PlaneGeometry(180,180,120,120);groundGeo.rotateX(-Math.PI/2);
+const pos=groundGeo.attributes.position;for(let i=0;i<pos.count;i++){let x=pos.getX(i),z=pos.getZ(i);pos.setY(i,terrainHeight(x,z)-.35)}groundGeo.computeVertexNormals();
+const ground=new THREE.Mesh(groundGeo,groundMat);ground.position.z=-35;world.add(ground);
+// layered mountain peaks
+function mountain(x,z,r,h,color,seed=1){const g=new THREE.ConeGeometry(r,h,9,4);const a=g.attributes.position;for(let i=0;i<a.count;i++){let y=a.getY(i);if(y>h*.1){a.setX(i,a.getX(i)*(1+.13*Math.sin(i*seed)));a.setZ(i,a.getZ(i)*(1+.12*Math.cos(i*seed*1.7)));a.setY(i,y+Math.sin(i*seed)*h*.035)}}g.computeVertexNormals();const m=new THREE.Mesh(g,mat(color));m.position.set(x,h/2-1,z);world.add(m);return m}
+mountain(-31,-69,20,28,0x61766d,2);mountain(-9,-82,25,36,0x71847b,3);mountain(20,-76,22,32,0x60766d,4);mountain(43,-62,19,26,0x4e675b,5);
+mountain(-49,-45,15,20,0x4a6557,3);mountain(49,-42,17,22,0x405b4d,5);
+// distant snowless ridges / atmospheric silhouettes
+for(let i=0;i<12;i++)mountain(-58+i*10,-100-rand(0,15),rand(7,12),rand(13,23),0x8b9b8e,i+1);
+function rand(a,b){return a+Math.random()*(b-a)}
+// pine trees, detailed layered branch whorls
+const trees=[];
+function makePine(x,z,s,near=false){
+ const group=new THREE.Group();group.position.set(x,terrainHeight(x,z)-.2,z);group.scale.setScalar(s);
+ const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.13,.25,3.4,7),trunkMat);trunk.position.y=1.45;group.add(trunk);
+ const layers=near?5:4;
+ for(let j=0;j<layers;j++){const h=2.2+j*.78,r=(near?1.8:1.5)*(1-j*.13);const geo=new THREE.ConeGeometry(r,3.0-j*.16,7,2);const mesh=new THREE.Mesh(geo,pineMats[(j+Math.floor(x*3+z*2)+8)%pineMats.length]);mesh.position.y=h;mesh.rotation.y=(j%2)*.3;group.add(mesh)}
+ world.add(group);trees.push({group,x,z,phase:rand(0,6),amp:near?.035:.018});
+}
+for(let i=0;i<240;i++){let z=rand(-88,9),x=rand(-76,76);let riverX= -2+Math.sin((z+35)*.045)*7;if(Math.abs(x-riverX)<(z< -40?3:6))continue;let s=rand(.55,1.45);makePine(x,z,s,Math.abs(z)<18&&Math.abs(x)>19)}
+// foreground framing trees
+for(let side of [-1,1])for(let i=0;i<11;i++)makePine(side*(17+i*2.7),rand(4,17),rand(1.5,2.6),true);
+// river spline through valley
+const riverPoints=[new THREE.Vector3(-3,-.08,-100),new THREE.Vector3(-1,-.05,-72),new THREE.Vector3(5,-.05,-48),new THREE.Vector3(1,-.05,-25),new THREE.Vector3(-5,-.05,-5),new THREE.Vector3(1,-.05,22),new THREE.Vector3(7,-.05,52)];
+const riverCurve=new THREE.CatmullRomCurve3(riverPoints);
+const riverGeo=new THREE.ShapeGeometry(new THREE.Shape()); // custom ribbon geometry along spline
+function riverRibbon(curve,width){let verts=[],uv=[],indices=[],steps=180;for(let i=0;i<=steps;i++){let u=i/steps,p=curve.getPointAt(u),tan=curve.getTangentAt(u),side=new THREE.Vector3(-tan.z,0,tan.x).normalize();let w=width*(.72+.28*Math.sin(u*9));for(let k of [-1,1]){let v=p.clone().addScaledVector(side,k*w);verts.push(v.x,-.03+Math.sin(u*50)*.012,v.z);uv.push(k*.5+.5,u*12)}}for(let i=0;i<steps;i++){let a=i*2;indices.push(a,a+1,a+2,a+1,a+3,a+2)}let g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(indices);g.computeVertexNormals();return g}
+const river=new THREE.Mesh(riverRibbon(riverCurve,4.4),waterMat);world.add(river);
+// riverbank stones
+for(let i=0;i<150;i++){let u=rand(.05,.98),p=riverCurve.getPointAt(u),tan=riverCurve.getTangentAt(u),side=new THREE.Vector3(-tan.z,0,tan.x).normalize(),sign=Math.random()<.5?-1:1,dist=rand(4.5,7.2);let rock=new THREE.Mesh(new THREE.DodecahedronGeometry(rand(.18,.65),0),rockMat);rock.position.set(p.x+side.x*dist*sign,terrainHeight(p.x+side.x*dist*sign,p.z)-.05,p.z+side.z*dist*sign);rock.scale.y=rand(.35,.8);world.add(rock)}
+// grasses as tiny tufts
+const grassMat=mat(0x78906a);const grassGeo=new THREE.ConeGeometry(.055,.5,4);
+const grass=new THREE.InstancedMesh(grassGeo,grassMat,1300);const dummy=new THREE.Object3D();
+for(let i=0;i<1300;i++){let x=rand(-65,65),z=rand(-50,30),rx=-2+Math.sin((z+35)*.045)*7;if(Math.abs(x-rx)<7)continue;dummy.position.set(x,terrainHeight(x,z),z);dummy.rotation.z=rand(-.25,.25);dummy.rotation.y=rand(0,6);dummy.scale.setScalar(rand(.45,1.3));dummy.updateMatrix();grass.setMatrixAt(i,dummy.matrix)}world.add(grass);
+// cloud banks, layered soft puff meshes
+const clouds=[];const cloudMat=new THREE.MeshStandardMaterial({color:0xd9ded4,roughness:1,transparent:true,opacity:.63});
+for(let i=0;i<8;i++){let g=new THREE.Group();let count=5+Math.floor(Math.random()*5);for(let j=0;j<count;j++){let puff=new THREE.Mesh(new THREE.SphereGeometry(rand(2.2,4.5),12,8),cloudMat);puff.position.set((j-(count-1)/2)*2.8,rand(-.5,1.2),rand(-1,1));puff.scale.y=.45;puff.scale.x=rand(.85,1.4);g.add(puff)}g.position.set(rand(-55,55),rand(23,31),rand(-105,-45));g.userData.speed=rand(.12,.32);clouds.push(g);scene.add(g)}
+// atmospheric floating pollen / fireflies
+const moteGeo=new THREE.BufferGeometry(),moteCount=180,motePositions=new Float32Array(moteCount*3);
+for(let i=0;i<moteCount;i++){motePositions[i*3]=rand(-55,55);motePositions[i*3+1]=rand(1,18);motePositions[i*3+2]=rand(-65,30)}
+moteGeo.setAttribute('position',new THREE.BufferAttribute(motePositions,3));
+const motes=new THREE.Points(moteGeo,new THREE.PointsMaterial({color:0xe8dcae,size:.09,transparent:true,opacity:.55}));scene.add(motes);
+// birds: little distant V silhouettes as animated groups
+const birds=[];
+function spawnBird(){let g=new THREE.Group();const bm=new THREE.MeshBasicMaterial({color:0x26382f});for(let s of [-1,1]){let wing=new THREE.Mesh(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,0,0),new THREE.Vector3(s*.32,.1,-.03),new THREE.Vector3(s*.7,0,0)]),bm);g.add(wing)}g.position.set(-38,rand(12,21),-35);g.userData.speed=rand(2,4);scene.add(g);birds.push(g)}
+// deer silhouette built from simple meshes, kept subtle and distant
+function createDeer(){let g=new THREE.Group(),coat=mat(0x514735),dark=mat(0x302e25);let body=new THREE.Mesh(new THREE.CapsuleGeometry(.36,.8,4,7),coat);body.rotation.z=Math.PI/2;body.position.y=1.15;g.add(body);let neck=new THREE.Mesh(new THREE.CylinderGeometry(.12,.2,.55,7),coat);neck.position.set(.35,1.48,0);neck.rotation.z=-.4;g.add(neck);let head=new THREE.Mesh(new THREE.SphereGeometry(.19,8,7),coat);head.position.set(.5,1.78,0);g.add(head);for(let x of [-.25,.25])for(let z of [-.16,.16]){let leg=new THREE.Mesh(new THREE.CylinderGeometry(.045,.065,.75,6),dark);leg.position.set(x,.45,z);g.add(leg)}return g}
+let deer=null,deerAt=0;
+// weather particles are created only when the chosen/automatic weather requests them
+const weatherGroup=new THREE.Group();scene.add(weatherGroup);let weatherParticles=null,currentWeather='clear',weatherMode='auto',weatherElapsed=0;
+function setWeather(kind){currentWeather=kind;weatherGroup.clear();if(kind==='rain'||kind==='snow'){let n=kind==='rain'?850:480,arr=new Float32Array(n*3);for(let i=0;i<n;i++){arr[i*3]=rand(-42,42);arr[i*3+1]=rand(0,38);arr[i*3+2]=rand(-55,25)}let geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(arr,3));weatherParticles=new THREE.Points(geo,new THREE.PointsMaterial({color:kind==='rain'?0xbacdc9:0xffffff,size:kind==='rain'?.075:.13,transparent:true,opacity:kind==='rain'?.48:.8}));weatherGroup.add(weatherParticles)}else weatherParticles=null;document.querySelector('#weatherLabel').textContent=kind==='rain'?'☂ SANFTER REGEN':kind==='snow'?'❄ LEISER SCHNEE':'✦ KLARE LUFT'}
+function chooseAuto(){let phase=Math.floor(weatherElapsed/115)%5;setWeather(['clear','clear','rain','clear','snow'][phase])}
+function changeWeatherMode(m){weatherMode=m;if(m==='auto')chooseAuto();else setWeather(m);document.querySelectorAll('[data-weather]').forEach(b=>b.classList.toggle('active',b.dataset.weather===m))}
+document.querySelectorAll('[data-weather]').forEach(b=>b.addEventListener('click',()=>changeWeatherMode(b.dataset.weather)));
+setWeather('clear');
+// interaction events: breeze and cloud sweep on changing timer
+let breeze=0,finishGlow=0,scenePaused=false,lastBird=0;
+function sceneEvent(){breeze=1;clouds.forEach((c,i)=>c.userData.speed+=.55);const card=document.querySelector('#timerCard');card.classList.add('bump');setTimeout(()=>card.classList.remove('bump'),850);setTimeout(()=>{breeze=0;clouds.forEach(c=>c.userData.speed=Math.max(.12,c.userData.speed-.5))},2600)}
+function completeScene(){finishGlow=1;for(let i=0;i<7;i++)setTimeout(spawnBird,i*280);sun.intensity=5.5;setTimeout(()=>sun.intensity=3,3500);document.querySelector('#finish').classList.add('show');setTimeout(()=>document.querySelector('#finish').classList.remove('show'),3600)}
+const clock=new THREE.Clock();let elapsed=0;
+function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04);if(!scenePaused){elapsed+=dt;weatherElapsed+=dt;
+ // very gentle camera drift gives the world a living, breathing depth
+ camera.position.x=Math.sin(elapsed*.12)*.38;camera.position.y=7.8+Math.sin(elapsed*.2)*.12+(breeze*.12);camera.lookAt(Math.sin(elapsed*.1)*.25,4,-18);
+ trees.forEach(t=>{t.group.rotation.z=Math.sin(elapsed*1.2+t.phase)*t.amp*(1+breeze*4)});
+ clouds.forEach(c=>{c.position.x+=c.userData.speed*dt;if(c.position.x>75)c.position.x=-75});
+ if(weatherMode==='auto'&&Math.floor(weatherElapsed/115)!==Math.floor((weatherElapsed-dt)/115))chooseAuto();
+ const p=river.geometry.attributes.position;for(let i=0;i<p.count;i++){let base=p.getY(i);p.setY(i,base+Math.sin(elapsed*2+i*.32)*.012)}p.needsUpdate=true;
+ const mp=motes.geometry.attributes.position;for(let i=0;i<moteCount;i++){let y=mp.getY(i)+Math.sin(elapsed+i)*.0015;mp.setY(i,y)}
+ if(weatherParticles){const a=weatherParticles.geometry.attributes.position;for(let i=0;i<a.count;i++){let y=a.getY(i)-(currentWeather==='rain'?dt*19:dt*2.2);let x=a.getX(i)+(currentWeather==='rain'?dt*-2:Math.sin(elapsed+i)*dt*.25);if(y<0){y=38;x=rand(-42,42)}a.setXYZ(i,x,y,a.getZ(i))}a.needsUpdate=true}
+ if(elapsed-lastBird>rand(13,24)){spawnBird();lastBird=elapsed}
+ birds.forEach(b=>{b.position.x+=b.userData.speed*dt;b.position.y+=Math.sin(elapsed*3+b.position.z)*dt*.15;b.rotation.z=Math.sin(elapsed*7)*.12});for(let i=birds.length-1;i>=0;i--)if(birds[i].position.x>55){scene.remove(birds[i]);birds.splice(i,1)}
+ if(!deer&&elapsed>deerAt){deer=createDeer();deer.position.set(-27,terrainHeight(-27,-24),-24);deer.scale.setScalar(.8);scene.add(deer);deerAt=elapsed+rand(75,125)}
+ if(deer){deer.position.x+=dt*.75;if(deer.position.x>28){scene.remove(deer);deer=null}}
+ if(finishGlow>0)finishGlow=Math.max(0,finishGlow-dt*.3);
+ }renderer.render(scene,camera)}
+animate();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7))});
+document.querySelector('#motion').onclick=()=>{scenePaused=!scenePaused;document.querySelector('#motion').textContent=scenePaused?'▶ Bewegung fortsetzen':'Ⅱ Bewegung pausieren';if(!scenePaused)clock.getDelta()};
+
+// Timer logic
+let duration=25*60,remaining=duration,running=false,interval=null;
+const display=document.querySelector('#display'),progress=document.querySelector('#progress'),message=document.querySelector('#message'),start=document.querySelector('#start');
+function renderTimer(){display.textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');progress.style.width=((duration-remaining)/duration*100)+'%'}
+function stop(){running=false;clearInterval(interval);interval=null;start.textContent='WEITER'}
+function tick(){if(remaining>0){remaining--;renderTimer()}if(remaining<=0){stop();message.textContent='Du hast dir diesen Moment verdient.';start.textContent='NOCHMAL';completeScene();playChime()}}
+function playChime(){try{const ac=new AudioContext();[523.25,659.25,783.99].forEach((f,i)=>{let o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.0001,ac.currentTime+i*.22);g.gain.exponentialRampToValueAtTime(.08,ac.currentTime+i*.22+.04);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+i*.22+.8);o.connect(g);g.connect(ac.destination);o.start(ac.currentTime+i*.22);o.stop(ac.currentTime+i*.22+.85)})}catch(e){}}
+start.onclick=()=>{if(running){stop();message.textContent='Eine kleine Pause. Lass dir Zeit.';return}if(remaining===0){remaining=duration;renderTimer()}running=true;start.textContent='PAUSIEREN';message.textContent='Nur dieser Moment. Nur diese Aufgabe.';sceneEvent();interval=setInterval(tick,1000)};
+function resetTimer(){stop();remaining=duration;renderTimer();start.textContent='FOKUS STARTEN';message.textContent='Die Welt darf kurz warten.'}
+document.querySelector('#reset').onclick=resetTimer;
+document.querySelector('#finishEarly').onclick=()=>{if(running){stop();remaining=0;renderTimer();message.textContent='Gut gemacht. Zeit zum Durchatmen.';completeScene();playChime()}else{sceneEvent();message.textContent='Ein kleiner Atemzug im Wald.'}};
+document.querySelectorAll('[data-min]').forEach(b=>b.onclick=()=>{duration=Number(b.dataset.min)*60;remaining=duration;stop();renderTimer();start.textContent='FOKUS STARTEN';message.textContent='Ein neuer Abschnitt beginnt.';document.querySelectorAll('.preset').forEach(x=>x.classList.toggle('active',x===b));sceneEvent()});
+renderTimer();
+</script>
+</body>
+</html>'''
+
+path = Path("/mnt/data/waldzeit_3d.html")
+path.write_text(html, encoding="utf-8")
+print(f"3D-Waldzeit erstellt: {path} ({path.stat().st_size:,} Bytes)")
+
