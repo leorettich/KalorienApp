@@ -1,0 +1,213 @@
+from pathlib import Path
+p = Path("/mnt/data/sprungkraft_tracker.html")
+html = r'''<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1017">
+<title>SPRUNG — Jump Tracker</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1017;--panel:#121a24;--panel2:#172230;--line:#263444;--text:#f1f5f9;--muted:#91a1b3;--accent:#b7f36b;--cyan:#66d9e8;--orange:#ffbd69;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1d3040 0,transparent 55%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+button,select{font:inherit}button{cursor:pointer;color:inherit}.app{max-width:760px;margin:auto;padding:18px 16px 42px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}.brand{display:flex;gap:11px;align-items:center}.logo{width:38px;height:38px;border-radius:12px;background:var(--accent);color:#10170b;display:grid;place-items:center;font-size:21px;font-weight:900}.brand strong{letter-spacing:.16em;font-size:15px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.12em;margin-top:2px}.privacy{font-size:11px;color:var(--accent);border:1px solid #405331;border-radius:30px;padding:7px 10px}
+h1{font-size:clamp(27px,6vw,38px);line-height:1.04;margin:0 0 8px;letter-spacing:-.04em} .sub{color:var(--muted);font-size:13px;margin:0 0 20px;line-height:1.5}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;background:#0d141d;padding:5px;border:1px solid var(--line);border-radius:14px;margin-bottom:16px}.tab{border:0;background:transparent;color:var(--muted);padding:11px 6px;border-radius:10px;font-size:13px;font-weight:700}.tab.active{background:var(--panel2);color:var(--text)}
+.view{display:none}.view.active{display:block}.card{background:linear-gradient(145deg,#172230,#111923);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:13px;box-shadow:0 10px 30px #0002}
+.cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.eyebrow{font-size:10px;color:var(--muted);letter-spacing:.16em;font-weight:800;text-transform:uppercase}.status{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px}.dot{width:7px;height:7px;background:#64748b;border-radius:50%}.dot.live{background:var(--accent);box-shadow:0 0 10px #b7f36b88}
+.camera{position:relative;background:#05090e;border-radius:14px;overflow:hidden;aspect-ratio:4/5;max-height:490px;display:grid;place-items:center;border:1px solid #263341}.camera video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}.camera canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transform:scaleX(-1)}.camera .placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--muted);gap:10px}.camera .placeholder b{color:var(--text);font-size:14px}.camicon{font-size:34px}.camera-note{position:absolute;bottom:10px;left:10px;right:10px;background:#07101bd9;border:1px solid #ffffff20;border-radius:9px;padding:8px 10px;font-size:10px;color:#c6d1dc;backdrop-filter:blur(8px)}
+.modegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mode{border:1px solid var(--line);background:#101923;border-radius:12px;padding:12px;text-align:left;min-height:69px}.mode strong{display:block;font-size:12px;margin-bottom:4px}.mode small{font-size:10px;color:var(--muted)}.mode.selected{border-color:var(--accent);background:#1b2a1b;box-shadow:inset 0 0 0 1px #b7f36b33}.mode .tag{font-size:9px;color:var(--accent);letter-spacing:.1em}
+.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.btn{border:0;border-radius:12px;padding:14px 16px;font-weight:800;font-size:13px}.primary{background:var(--accent);color:#10170b}.secondary{background:#243344;color:var(--text);border:1px solid #35485c}.danger{background:#3a2024;color:#ffb0b0;border:1px solid #60343b}.btn:disabled{opacity:.42;cursor:not-allowed}
+.help{font-size:11px;color:var(--muted);line-height:1.55;margin:10px 2px 0}.metricgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.metric{background:#0d151e;border:1px solid #253443;border-radius:13px;padding:13px}.metric small{display:block;color:var(--muted);font-size:10px;margin-bottom:6px}.metric strong{font-size:25px;letter-spacing:-.04em}.metric span{font-size:11px;color:var(--muted);margin-left:3px}
+.bigmetric{background:linear-gradient(120deg,#1d2c22,#14202a);border-color:#3a5036}.bigmetric strong{font-size:38px;color:var(--accent)}
+.notice{border-radius:11px;padding:11px 12px;font-size:11px;line-height:1.5;background:#182638;border:1px solid #2a4359;color:#c6d9e8;margin:10px 0}.notice.warn{background:#30271b;border-color:#55442a;color:#f6d5a5}.notice.error{background:#321f23;border-color:#60343b;color:#ffc1c1}
+.statsgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.pr{background:#0d151e;border:1px solid var(--line);border-radius:13px;padding:12px}.pr small{color:var(--muted);font-size:10px;display:block;margin-bottom:7px}.pr strong{font-size:22px}.pr em{display:block;color:var(--muted);font-size:10px;font-style:normal;margin-top:4px}
+.chartwrap{height:170px;position:relative}.chartwrap canvas{width:100%;height:100%}.history{display:flex;flex-direction:column;gap:7px}.entry{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#0d151e;border:1px solid #253443;border-radius:11px;padding:11px 12px}.entry strong{font-size:12px}.entry small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.entry b{font-size:16px;color:var(--accent);white-space:nowrap}.empty{color:var(--muted);font-size:12px;text-align:center;padding:25px 10px}
+input[type=number]{background:#0d151e;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;width:100%;font-size:16px}.fieldlabel{font-size:11px;color:var(--muted);display:block;margin:0 0 7px}.foot{font-size:10px;color:#738497;text-align:center;line-height:1.6;margin:22px 10px}
+@media(min-width:620px){.camera{aspect-ratio:16/10;max-height:430px}.metricgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.bigmetric{grid-column:span 2}.statsgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo">↟</div><div><strong>SPRUNG</strong><small>JUMP PERFORMANCE TRACKER</small></div></div><div class="privacy">● NUR AUF DIESEM GERÄT</div></header>
+<h1>Miss, was<br>in deinen Beinen steckt.</h1>
+<p class="sub">Sprunghöhe · Flugzeit · persönliche Rekorde<br>Die Kamera analysiert deine Bewegung direkt im Browser.</p>
+<nav class="tabs" aria-label="Bereiche"><button class="tab active" data-tab="train">Training</button><button class="tab" data-tab="stats">Statistik</button><button class="tab" data-tab="history">Verlauf</button></nav>
+
+<section id="train" class="view active">
+<div class="card">
+<div class="cardhead"><span class="eyebrow">01 / Sprungart auswählen</span><span class="status"><i class="dot" id="liveDot"></i><span id="statusText">Kamera aus</span></span></div>
+<div class="modegrid">
+<button class="mode selected" data-mode="cmj"><strong>Mit Armschwung</strong><small>Beidbeiniger Countermovement Jump</small></button>
+<button class="mode" data-mode="sj"><strong>Ohne Armschwung</strong><small>Squat Jump / Hände an der Hüfte</small></button>
+<button class="mode" data-mode="left"><strong>Einbeinig · links</strong><small>Absprung und Landung links</small></button>
+<button class="mode" data-mode="right"><strong>Einbeinig · rechts</strong><small>Absprung und Landung rechts</small></button>
+</div>
+<p class="help">Stelle das Handy seitlich und stabil auf. Ganzer Körper samt Füßen muss sichtbar sein. Etwa 2,5–4 m Abstand und möglichst heller, ruhiger Hintergrund.</p>
+</div>
+<div class="card">
+<div class="cardhead"><span class="eyebrow">02 / Live-Körperanalyse</span><span class="status" id="modelStatus">Modell noch nicht geladen</span></div>
+<div class="camera">
+<video id="video" playsinline muted></video><canvas id="overlay"></canvas>
+<div class="placeholder" id="placeholder"><div class="camicon">◉</div><b>Bereit für deine Sprunganalyse?</b><span style="font-size:11px;max-width:240px">Kamera starten und dein vollständiges Profil ins Bild stellen.</span></div>
+<div class="camera-note" id="cameraNote">Skelett-Tracking erscheint hier nach dem Start.</div>
+</div>
+<div class="row" style="margin-top:12px"><button class="btn primary" id="cameraBtn">Kamera starten</button><button class="btn secondary" id="calibrateBtn" disabled>Kalibrieren</button></div>
+<div class="notice" id="feedback">Erlaube den Kamerazugriff. Danach 2 Sekunden ruhig und aufrecht stehen, um den Boden zu erfassen.</div>
+</div>
+<div class="card">
+<div class="cardhead"><span class="eyebrow">03 / Training</span><span class="eyebrow" id="sessionCount">0 Sprünge</span></div>
+<div class="metricgrid">
+<div class="metric bigmetric"><small>Letzter Sprung</small><strong id="lastHeight">—</strong><span>cm</span></div>
+<div class="metric"><small>Beste Session</small><strong id="bestHeight">—</strong><span>cm</span></div>
+<div class="metric"><small>Flugzeit</small><strong id="lastFlight">—</strong><span>ms</span></div>
+</div>
+<div class="row" style="margin-top:12px"><button class="btn primary" id="sessionBtn" disabled>Training beenden</button><button class="btn secondary" id="resetSessionBtn">Session zurücksetzen</button></div>
+<p class="help">Nach dem Kalibrieren erkennt die App Sprünge automatisch. Starte deine Session mit dem ersten Sprung. Die gewählte Sprungart wird für alle Sprünge dieser Session gespeichert.</p>
+</div>
+</section>
+
+<section id="stats" class="view">
+<div class="card"><div class="cardhead"><span class="eyebrow">Persönliche Rekorde</span><span class="eyebrow">ALLE ZEITEN</span></div><div class="statsgrid" id="prs"></div><div class="notice" id="balance">Der Links-rechts-Vergleich erscheint nach deinen ersten einbeinigen Messungen.</div></div>
+<div class="card"><div class="cardhead"><span class="eyebrow">Entwicklung</span><span class="eyebrow">LETZTE 7 TAGE</span></div><div class="chartwrap"><canvas id="weekChart"></canvas></div><div class="row"><div class="metric"><small>Sprünge diese Woche</small><strong id="weekCount">0</strong></div><div class="metric"><small>Ø Sprunghöhe</small><strong id="weekAvg">—</strong><span>cm</span></div></div></div>
+<div class="card"><div class="cardhead"><span class="eyebrow">Jahresübersicht</span><span class="eyebrow" id="yearLabel"></span></div><div class="chartwrap"><canvas id="yearChart"></canvas></div><div class="row"><div class="metric"><small>Sprünge dieses Jahr</small><strong id="yearCount">0</strong></div><div class="metric"><small>Bester Sprung</small><strong id="yearBest">—</strong><span>cm</span></div></div></div>
+<div class="card"><div class="cardhead"><span class="eyebrow">Daten verwalten</span></div><div class="row"><button class="btn secondary" id="exportBtn">Daten exportieren</button><button class="btn danger" id="deleteBtn">Alle Daten löschen</button></div><p class="help">Deine Messungen liegen in der lokalen Browser-Datenbank. Exportiere regelmäßig eine Sicherung, wenn dir deine Rekorde wichtig sind.</p></div>
+</section>
+
+<section id="history" class="view">
+<div class="card"><div class="cardhead"><span class="eyebrow">Letzte Messungen</span><span class="eyebrow" id="totalCount">0 GESAMT</span></div><div class="history" id="historyList"><div class="empty">Noch keine Sprünge gespeichert.</div></div></div>
+</section>
+<p class="foot">SPRUNG TRACKER · Deine Kameraaufnahmen werden nicht gespeichert oder übertragen.<br>Die Pose-Erkennungsbibliothek und das Modell werden beim ersten Start aus dem Internet geladen.</p>
+</div>
+<script type="module">
+const $=id=>document.getElementById(id);
+const DB_NAME='sprung-tracker-v1', STORE='jumps';
+let db, detector, stream, raf=0, running=false, calibrated=false, baseline=null, mode='cmj', sessionActive=false, sessionJumps=[], lastVideoTime=-1, lastPose=null, airborne=false, takeoffAt=0, airborneFrames=0, landingFrames=0, armPeak=0, previousArm=0, previousHipY=null, previousTime=0, lastSavedAt=0;
+const modes={cmj:'Mit Armschwung',sj:'Ohne Armschwung',left:'Einbeinig links',right:'Einbeinig rechts'};
+const POSE_CONNECTIONS=[[0,1],[1,2],[2,3],[3,7],[0,4],[4,5],[5,6],[6,8],[9,10],[11,12],[11,13],[13,15],[15,17],[15,19],[15,21],[12,14],[14,16],[16,18],[16,20],[16,22],[11,23],[12,24],[23,24],[23,25],[25,27],[27,29],[29,31],[27,31],[24,26],[26,28],[28,30],[30,32],[28,32]];
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>{const s=req.result.createObjectStore(STORE,{keyPath:'id',autoIncrement:true});s.createIndex('date','date')};req.onsuccess=()=>{db=req.result;resolve(db)};req.onerror=()=>reject(req.error)})}
+function allJumps(){return new Promise((resolve,reject)=>{const r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>reject(r.error)})}
+function saveJump(j){return new Promise((resolve,reject)=>{const r=db.transaction(STORE,'readwrite').objectStore(STORE).add(j);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+function clearDB(){return new Promise((resolve,reject)=>{const r=db.transaction(STORE,'readwrite').objectStore(STORE).clear();r.onsuccess=resolve;r.onerror=()=>reject(r.error)})}
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+function fmt(n,d=1){return n==null||!Number.isFinite(n)?'—':n.toFixed(d)}
+function setFeedback(msg,kind=''){const el=$('feedback');el.textContent=msg;el.className='notice'+(kind?' '+kind:'')}
+function setStatus(t,live=false){$('statusText').textContent=t;$('liveDot').classList.toggle('live',live)}
+function chooseMode(m){if(sessionActive){setFeedback('Beende zuerst die aktuelle Session, bevor du die Sprungart wechselst.','warn');return}mode=m;document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('selected',b.dataset.mode===m));}
+document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>chooseMode(b.dataset.mode)));
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));if(b.dataset.tab!=='train')refreshUI()}));
+async function startCamera(){
+ try{
+  $('cameraBtn').disabled=true;setFeedback('Kamera wird gestartet …');
+  stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'user',width:{ideal:1280},height:{ideal:720}}});
+  const v=$('video');v.srcObject=stream;await v.play();$('placeholder').style.display='none';$('calibrateBtn').disabled=false;
+  setStatus('Kamera aktiv',true);
+  $('cameraBtn').textContent='Kamera stoppen';$('cameraBtn').disabled=false;
+  await loadModel();running=true;detectLoop();setFeedback('Stelle dich seitlich vollständig ins Bild. Drücke „Kalibrieren“, wenn du ruhig und aufrecht stehst.');
+ }catch(e){$('cameraBtn').disabled=false;setFeedback('Kamera konnte nicht gestartet werden: '+(e.message||e)+'. Öffne die Seite über HTTPS und erlaube den Kamerazugriff.','error');}
+}
+async function stopCamera(){running=false;cancelAnimationFrame(raf);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('video').srcObject=null;$('placeholder').style.display='flex';$('cameraBtn').textContent='Kamera starten';$('calibrateBtn').disabled=true;setStatus('Kamera aus');$('overlay').getContext('2d').clearRect(0,0,$('overlay').width,$('overlay').height)}
+$('cameraBtn').addEventListener('click',()=>stream?stopCamera():startCamera());
+async function loadModel(){
+ if(detector)return;
+ $('modelStatus').textContent='Lade Pose-Modell …';
+ try{
+  const {PoseLandmarker,FilesetResolver}=await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm');
+  const files=await FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
+  detector=await PoseLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task',delegate:'GPU'},runningMode:'VIDEO',numPoses:1,minPoseDetectionConfidence:.55,minPosePresenceConfidence:.55,minTrackingConfidence:.55});
+  $('modelStatus').textContent='Pose-Modell bereit';
+ }catch(e){$('modelStatus').textContent='Modell nicht verfügbar';setFeedback('Das Pose-Modell konnte nicht geladen werden. Prüfe deine Internetverbindung und lade die Seite neu. '+e.message,'error');throw e}
+}
+function drawPose(lm){
+ const c=$('overlay'),v=$('video'),ctx=c.getContext('2d');if(c.width!==v.videoWidth||c.height!==v.videoHeight){c.width=v.videoWidth;c.height=v.videoHeight}
+ ctx.clearRect(0,0,c.width,c.height);if(!lm)return;
+ ctx.lineWidth=Math.max(2,c.width/300);ctx.strokeStyle='#b7f36b';ctx.fillStyle='#e7ffbd';
+ for(const [a,b] of POSE_CONNECTIONS){const p=lm[a],q=lm[b];if(p.visibility>.45&&q.visibility>.45){ctx.beginPath();ctx.moveTo(p.x*c.width,p.y*c.height);ctx.lineTo(q.x*c.width,q.y*c.height);ctx.stroke()}}
+ for(const p of lm){if(p.visibility>.5){ctx.beginPath();ctx.arc(p.x*c.width,p.y*c.height,Math.max(2,c.width/220),0,Math.PI*2);ctx.fill()}}
+}
+function visible(p){return p&&((p.visibility??1)>.48)}
+function detectLoop(){
+ if(!running||!detector)return;
+ const v=$('video');
+ if(v.readyState>=2&&v.currentTime!==lastVideoTime){lastVideoTime=v.currentTime;try{const result=detector.detectForVideo(v,performance.now());lastPose=result.landmarks?.[0]||null;drawPose(lastPose);if(lastPose)processPose(lastPose,performance.now());else $('cameraNote').textContent='Körper nicht vollständig erkannt – Position prüfen.'}catch(e){console.warn(e)}}
+ raf=requestAnimationFrame(detectLoop);
+}
+function getMetrics(lm){
+ const la=lm[27],ra=lm[28],lh=lm[23],rh=lm[24],lw=lm[15],rw=lm[16],ls=lm[11],rs=lm[12],hip=avg([lh.y,rh.y]);
+ const ankles={left:la.y,right:ra.y};
+ const arm=avg([Math.abs(lw.y-ls.y),Math.abs(rw.y-rs.y)]);
+ return {ankles,hip,arm,la,ra,lh,rh,lw,rw,ls,rs};
+}
+function calibrate(){
+ if(!lastPose){setFeedback('Noch kein Körper erkannt. Stelle dich vollständig ins Bild.','warn');return}
+ const m=getMetrics(lastPose);if(!visible(m.la)||!visible(m.ra)){setFeedback('Beide Füße müssen sichtbar sein.','warn');return}
+ baseline={left:m.ankles.left,right:m.ankles.right,hip:m.hip,arm:m.arm,at:Date.now()};
+ calibrated=true;airborne=false;airborneFrames=landingFrames=0;
+ setFeedback('Kalibrierung gespeichert. Bleib kurz ruhig und spring dann explosiv.','');
+ $('cameraNote').textContent='Kalibriert · Sprungerkennung aktiv';$('sessionBtn').disabled=false;
+}
+$('calibrateBtn').addEventListener('click',calibrate);
+function processPose(lm,now){
+ const m=getMetrics(lm);if(!visible(m.la)||!visible(m.ra)||!visible(m.lh)||!visible(m.rh)){return}
+ if(!calibrated){$('cameraNote').textContent='Körper erkannt · bitte kalibrieren';return}
+ const support=mode==='left'?'left':mode==='right'?'right':null;
+ const foot=support?m.ankles[support]:Math.min(m.ankles.left,m.ankles.right);
+ const base=support?baseline[support]:Math.min(baseline.left,baseline.right);
+ const lift=base-foot;
+ const armMove=Math.abs(m.arm-baseline.arm);
+ armPeak=Math.max(armPeak,armMove);
+ const threshold=.035;
+ const airborneNow=lift>threshold;
+ if(!sessionActive&&airborneNow){sessionActive=true;sessionJumps=[];$('sessionBtn').textContent='Training beenden'}
+ if(!airborne&&airborneNow){airborneFrames++;if(airborneFrames>=2){airborne=true;takeoffAt=now;landingFrames=0;armPeak=armMove}}
+ else if(!airborneNow){airborneFrames=0}
+ if(airborne){
+  if(lift<.018)landingFrames++;else landingFrames=0;
+  if(landingFrames>=3){
+   const flight=(now-takeoffAt)/1000;
+   if(flight>=.12&&flight<=1.2){const h=9.81*flight*flight/8*100;const arms=armPeak>.055;const confidence=flight>.18&&flight<.85?'normal':'prüfen';
+    const j={date:new Date().toISOString(),mode,armswing:arms,flight,height:h,confidence};
+    saveJump(j).then(()=>{sessionJumps.push(j);updateSession(j);refreshUI()}).catch(e=>setFeedback('Speichern fehlgeschlagen: '+e.message,'error'));
+    $('cameraNote').textContent=`Sprung erkannt · ${fmt(h,1)} cm · ${fmt(flight*1000,0)} ms`;
+   }else{$('cameraNote').textContent='Bewegung erkannt, aber Flugzeit unplausibel – nicht gespeichert.'}
+   airborne=false;airborneFrames=landingFrames=0;armPeak=0;
+  }
+ }
+ if(!airborne&&now-previousTime>0){const velocity=previousHipY==null?0:(m.hip-previousHipY)/(now-previousTime);previousHipY=m.hip;previousTime=now}
+ if(!airborne&&$('cameraNote').textContent.startsWith('Sprung erkannt')){}
+}
+function updateSession(j){
+ $('lastHeight').textContent=fmt(j.height);$('lastFlight').textContent=fmt(j.flight*1000,0);const all=[...sessionJumps];$('bestHeight').textContent=fmt(Math.max(...all.map(x=>x.height)));$('sessionCount').textContent=all.length+' Sprünge';
+}
+$('sessionBtn').addEventListener('click',()=>{sessionActive=false;sessionJumps=[];$('sessionBtn').disabled=true;$('sessionBtn').textContent='Training beenden';setFeedback('Session beendet. Deine Sprünge wurden gespeichert.');$('sessionCount').textContent='Session beendet';});
+$('resetSessionBtn').addEventListener('click',()=>{sessionActive=false;sessionJumps=[];$('lastHeight').textContent='—';$('lastFlight').textContent='—';$('bestHeight').textContent='—';$('sessionCount').textContent='0 Sprünge';$('sessionBtn').disabled=!calibrated;$('sessionBtn').textContent='Training beenden';setFeedback('Session-Anzeige zurückgesetzt. Bereits gespeicherte Messungen bleiben erhalten.');});
+function weekStart(d){const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
+function drawChart(canvas,labels,values){
+ const ctx=canvas.getContext('2d'),w=canvas.clientWidth,h=canvas.clientHeight,dpr=devicePixelRatio||1;canvas.width=w*dpr;canvas.height=h*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);
+ const pad={l:26,r:8,t:12,b:25},cw=w-pad.l-pad.r,ch=h-pad.t-pad.b,max=Math.max(10,...values.filter(Number.isFinite))*1.18;
+ ctx.font='10px system-ui';ctx.fillStyle='#91a1b3';ctx.strokeStyle='#293746';ctx.lineWidth=1;
+ for(let i=0;i<4;i++){const y=pad.t+ch*i/3;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();ctx.fillText(String(Math.round(max*(1-i/3))),1,y+3)}
+ const step=cw/Math.max(1,values.length);values.forEach((v,i)=>{const x=pad.l+step*(i+.5),bar=Math.max(0,v||0)/max*ch;ctx.fillStyle='#b7f36b';ctx.beginPath();ctx.roundRect(x-step*.27,pad.t+ch-bar,step*.54,bar,4);ctx.fill();ctx.fillStyle='#91a1b3';ctx.textAlign='center';ctx.fillText(labels[i],x,h-7)});
+}
+async function refreshUI(){
+ const a=await allJumps();a.sort((x,y)=>new Date(y.date)-new Date(x.date));$('totalCount').textContent=a.length+' GESAMT';
+ const keys=['cmj','sj','left','right'];$('prs').innerHTML=keys.map(k=>{const list=a.filter(x=>x.mode===k);const best=list.reduce((v,x)=>Math.max(v,x.height),0);const rec=list.sort((x,y)=>y.height-x.height)[0];return `<div class="pr"><small>${modes[k]}</small><strong>${best?fmt(best)+' cm':'—'}</strong><em>${rec?'PR · '+new Date(rec.date).toLocaleDateString('de-DE'):'Noch kein Rekord'}</em></div>`}).join('');
+ const l=a.filter(x=>x.mode==='left'),r=a.filter(x=>x.mode==='right'),lb=l.length?Math.max(...l.map(x=>x.height)):null,rb=r.length?Math.max(...r.map(x=>x.height)):null;
+ $('balance').textContent=lb!=null&&rb!=null?`Links: ${fmt(lb)} cm · Rechts: ${fmt(rb)} cm · Differenz: ${fmt(Math.abs(lb-rb))} cm (${fmt(Math.abs(lb-rb)/Math.max(lb,rb)*100)} %).`: 'Der Links-rechts-Vergleich erscheint, sobald beide Seiten mindestens einen Sprung gespeichert haben.';
+ const now=new Date(),ws=weekStart(now),week=a.filter(x=>new Date(x.date)>=ws),weekAvg=avg(week.map(x=>x.height));$('weekCount').textContent=week.length;$('weekAvg').textContent=fmt(weekAvg);
+ const days=[];for(let i=6;i>=0;i--){const d=new Date(now);d.setDate(d.getDate()-i);days.push(d)}drawChart($('weekChart'),days.map(d=>d.toLocaleDateString('de-DE',{weekday:'short'})),days.map(d=>{const day=d.toDateString();return avg(a.filter(x=>new Date(x.date).toDateString()===day).map(x=>x.height))||0}));
+ const yr=now.getFullYear(),year=a.filter(x=>new Date(x.date).getFullYear()===yr);$('yearLabel').textContent=String(yr);$('yearCount').textContent=year.length;$('yearBest').textContent=year.length?fmt(Math.max(...year.map(x=>x.height))):'—';
+ const months=Array.from({length:12},(_,i)=>new Date(yr,i,1).toLocaleDateString('de-DE',{month:'short'}));drawChart($('yearChart'),months,months.map((_,i)=>avg(year.filter(x=>new Date(x.date).getMonth()===i).map(x=>x.height))||0));
+ $('historyList').innerHTML=a.slice(0,40).map(x=>`<div class="entry"><div><strong>${modes[x.mode]||x.mode}</strong><small>${new Date(x.date).toLocaleString('de-DE')} · ${fmt(x.flight*1000,0)} ms Flugzeit${x.confidence==='prüfen'?' · Messung prüfen':''}</small></div><b>${fmt(x.height)} cm</b></div>`).join('')||'<div class="empty">Noch keine Sprünge gespeichert. Starte dein erstes Training.</div>';
+}
+$('exportBtn').addEventListener('click',async()=>{const a=await allJumps(),blob=new Blob([JSON.stringify({exported:new Date().toISOString(),jumps:a},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='sprung-backup-'+new Date().toISOString().slice(0,10)+'.json';link.click();URL.revokeObjectURL(url)});
+$('deleteBtn').addEventListener('click',async()=>{if(confirm('Wirklich alle Sprünge und persönlichen Rekorde auf diesem Gerät löschen?')){await clearDB();refreshUI();setFeedback('Alle lokalen Messdaten wurden gelöscht.')}});
+try{await openDB();await refreshUI()}catch(e){setFeedback('Lokaler Speicher konnte nicht geöffnet werden: '+e.message,'error')}
+if(!navigator.mediaDevices?.getUserMedia){$('cameraBtn').disabled=true;setFeedback('Dein Browser unterstützt den Kamerazugriff hier nicht. Öffne die Seite in einem aktuellen Browser über HTTPS.','error')}
+window.addEventListener('resize',()=>{if(document.getElementById('stats').classList.contains('active'))refreshUI()});
+</script>
+</body>
+</html>'''
+p.write_text(html, encoding="utf-8")
+print(f"Erstellt: {p} ({p.stat().st_size:,} Bytes)")
