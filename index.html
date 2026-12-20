@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FuelTrack – Protein & Nährstoff-Tracker</title>
+<style>
+:root{--bg:#0f1115;--card:#1a1d24;--txt:#eef0f4;--mut:#8b93a3;--acc:#3ddc97;--p:#3ddc97;--c:#5aa9ff;--f:#ffb454;--k:#c792ea}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px system-ui,sans-serif;padding-bottom:80px}
+main{max-width:640px;margin:auto;padding:16px}
+h1{font-size:20px;margin:0 0 12px}h2{font-size:16px;margin:16px 0 8px}
+.card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#141720;display:flex;justify-content:space-around;padding:6px 0;border-top:1px solid #262b36}
+nav button{background:none;border:0;color:var(--mut);padding:8px 10px;font-size:13px}
+nav button.on{color:var(--acc);font-weight:700}
+button.pri,label.pri{background:var(--acc);color:#04210f;border:0;border-radius:10px;padding:10px 14px;font-weight:700;display:inline-block;cursor:pointer}
+button.sec{background:#262b36;color:var(--txt);border:0;border-radius:10px;padding:8px 12px;cursor:pointer}
+input,select{background:#0f1115;color:var(--txt);border:1px solid #2b313d;border-radius:8px;padding:9px;width:100%;margin:3px 0}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.bar{height:10px;background:#262b36;border-radius:6px;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%}
+.ent{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #262b36}
+.ent img{width:48px;height:48px;object-fit:cover;border-radius:8px}
+.ent .m{flex:1;font-size:14px}.ent small{color:var(--mut)}
+.chart{display:flex;align-items:flex-end;gap:6px;height:140px}
+.chart div{flex:1;text-align:center;font-size:11px;color:var(--mut)}
+.chart b{display:block;background:var(--p);border-radius:5px 5px 0 0;min-height:2px}
+.big{font-size:28px;font-weight:800}.mut{color:var(--mut);font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hide{display:none}.tag{font-size:12px;background:#262b36;border-radius:20px;padding:2px 8px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.cal span{aspect-ratio:1;border-radius:5px;background:#262b36;font-size:10px;display:flex;align-items:center;justify-content:center;color:var(--mut)}
+.cal .l1{background:#1f5a42;color:#fff}.cal .l2{background:var(--acc);color:#04210f}
+</style></head><body><main>
+<section id="heute"></section><section id="gerichte" class="hide"></section>
+<section id="woche" class="hide"></section><section id="stats" class="hide"></section>
+<section id="settings" class="hide"></section></main>
+<nav id="nav"></nav>
+<script>
+const $=s=>document.querySelector(s);
+const TABS=[['heute','🍽 Heute'],['gerichte','📖 Gerichte'],['woche','📅 Woche'],['stats','🔥 Statistik'],['settings','⚙ Ziele']];
+const DEF={goals:{kcal:2600,p:160,c:300,f:80},apiKey:'',model:'gpt-4o-mini',endpoint:'https://api.openai.com/v1/chat/completions'};
+let S=JSON.parse(localStorage.getItem('fuel')||'null')||{...DEF,log:[],dishes:[]};
+S.goals=S.goals||DEF.goals;
+const save=()=>{try{localStorage.setItem('fuel',JSON.stringify(S))}catch(e){alert('Speicher voll – bitte Daten exportieren.')}};
+const dkey=d=>{d=new Date(d);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const today=()=>dkey(new Date());
+const addDays=(k,n)=>{const d=new Date(k+'T12:00');d.setDate(d.getDate()+n);return dkey(d)};
+const r=n=>Math.round(n||0);
+const dayTot=k=>S.log.filter(e=>e.date===k).reduce((a,e)=>({kcal:a.kcal+e.kcal,p:a.p+e.p,c:a.c+e.c,f:a.f+e.f,n:a.n+1}),{kcal:0,p:0,c:0,f:0,n:0});
+let tab='heute',viewDate=today(),draft=null;
+function nav(){$('#nav').innerHTML=TABS.map(([k,l])=>`<button class="${k===tab?'on':''}" onclick="go('${k}')">${l}</button>`).join('')}
+function go(t){tab=t;TABS.forEach(([k])=>$('#'+k).classList.toggle('hide',k!==t));nav();render()}
+function bar(l,v,g,col){const pc=Math.min(100,v/g*100||0);return `<div class="mut">${l}: <b style="color:var(--txt)">${r(v)}</b> / ${g}</div><div class="bar"><i style="width:${pc}%;background:${col}"></i></div>`}
+function render(){({heute,gerichte,woche,stats,settings}[tab])()}
+
+function heute(){
+ const t=dayTot(viewDate),g=S.goals,es=S.log.filter(e=>e.date===viewDate);
+ $('#heute').innerHTML=`<h1>Ernährung</h1>
+ <div class="row"><button class="sec" onclick="viewDate=addDays(viewDate,-1);render()">◀</button><div style="text-align:center;flex:2;padding-top:8px">${viewDate===today()?'Heute':new Date(viewDate+'T12:00').toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'short'})}</div><button class="sec" onclick="viewDate=addDays(viewDate,1);render()">▶</button></div>
+ <div class="card"><div class="big" style="color:var(--p)">${r(t.p)} g <span class="mut">/ ${g.p} g Protein</span></div>
+ ${bar('Protein',t.p,g.p,'var(--p)')}${bar('Kalorien',t.kcal,g.kcal,'var(--k)')}${bar('Kohlenhydrate',t.c,g.c,'var(--c)')}${bar('Fett',t.f,g.f,'var(--f)')}</div>
+ <div class="card"><label class="pri">📷 Foto scannen<input type="file" accept="image/*" capture="environment" hidden onchange="scan(this.files[0])"></label>
+ <button class="sec" onclick="draft={name:'',kcal:0,p:0,c:0,f:0,meal:'Mittag'};form()">✍ Manuell</button>
+ <button class="sec" onclick="go('gerichte')">📖 Aus Gerichten</button><div id="scanmsg" class="mut"></div><div id="form"></div></div>
+ <div class="card">${es.length?es.map(e=>`<div class="ent">${e.img?`<img src="${e.img}">`:'<div style="width:48px;text-align:center;font-size:28px">🍴</div>'}
+ <div class="m"><b>${e.name}</b> <span class="tag">${e.meal}</span><br><small>${r(e.kcal)} kcal · P ${r(e.p)} · KH ${r(e.c)} · F ${r(e.f)}</small></div>
+ <button class="sec" onclick="del('${e.id}')">✕</button></div>`).join(''):'<span class="mut">Noch nichts eingetragen.</span>'}</div>`}
+function form(){const d=draft;$('#form').innerHTML=`<h2>${d.img?'Ergebnis prüfen & anpassen':'Eintrag'}</h2>
+ ${d.img?`<img src="${d.img}" style="width:100%;border-radius:10px;max-height:220px;object-fit:cover">`:''}
+ <input id="fn" placeholder="Name" value="${d.name||''}">
+ <select id="fm">${['Frühstück','Mittag','Abend','Snack','Getränk'].map(m=>`<option ${m===d.meal?'selected':''}>${m}</option>`).join('')}</select>
+ <div class="row"><div>kcal<input id="fk" type="number" value="${r(d.kcal)}"></div><div>Protein g<input id="fp" type="number" value="${r(d.p)}"></div></div>
+ <div class="row"><div>KH g<input id="fc" type="number" value="${r(d.c)}"></div><div>Fett g<input id="ff" type="number" value="${r(d.f)}"></div></div>
+ <div class="row"><button class="pri" onclick="commit(false)">Speichern</button><button class="sec" onclick="commit(true)">+ als Gericht merken</button></div>`}
+function read(){return{name:$('#fn').value||'Mahlzeit',meal:$('#fm').value,kcal:+$('#fk').value,p:+$('#fp').value,c:+$('#fc').value,f:+$('#ff').value}}
+function commit(asDish){const v=read();S.log.push({...v,id:crypto.randomUUID(),date:viewDate,img:draft&&draft.img||null,t:Date.now()});
+ if(asDish&&!S.dishes.find(x=>x.name===v.name))S.dishes.push({id:crypto.randomUUID(),name:v.name,kcal:v.kcal,p:v.p,c:v.c,f:v.f});
+ draft=null;save();render()}
+function del(id){S.log=S.log.filter(e=>e.id!==id);save();render()}
+
+function shrink(file,max=768){return new Promise(res=>{const im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.7))};im.src=URL.createObjectURL(file)})}
+async function scan(file){if(!file)return;const msg=$('#scanmsg');const img=await shrink(file);
+ draft={img,name:'',kcal:0,p:0,c:0,f:0,meal:'Mittag'};
+ if(!S.apiKey){msg.textContent='Kein API-Key hinterlegt (⚙ Ziele) – bitte Werte manuell eintragen.';return form()}
+ msg.textContent='Analysiere Foto …';
+ try{const res=await fetch(S.endpoint,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+S.apiKey},
+ body:JSON.stringify({model:S.model,response_format:{type:'json_object'},messages:[{role:'system',content:'Du bist Ernährungsexperte. Analysiere das Foto einer Mahlzeit oder eines Getränks, schätze Portionsgröße und Nährwerte. Antworte NUR als JSON: {"name":string,"kcal":number,"p":number,"c":number,"f":number,"confidence":0-1,"items":[string]} (p=Protein g, c=Kohlenhydrate g, f=Fett g, gesamte Portion).'},
+ {role:'user',content:[{type:'text',text:'Was ist das und wie viele Nährwerte hat die gezeigte Portion?'},{type:'image_url',image_url:{url:img}}]}]})});
+ const j=await res.json();if(!res.ok)throw new Error(j.error?.message||res.status);
+ const o=JSON.parse(j.choices[0].message.content);Object.assign(draft,{name:o.name+(o.items?.length?' ('+o.items.join(', ')+')':''),kcal:o.kcal,p:o.p,c:o.c,f:o.f});
+ msg.textContent='Erkannt (Sicherheit ~'+r((o.confidence||0)*100)+'%) – Werte sind Schätzungen, bitte prüfen.'}
+ catch(e){msg.textContent='Scan fehlgeschlagen: '+e.message+' – manuell eintragen.'}
+ form()}
+
+function gerichte(){$('#gerichte').innerHTML=`<h1>Meine Gerichte</h1><div class="card"><div id="dform"></div><button class="pri" onclick="draft={name:'',kcal:0,p:0,c:0,f:0};dForm()">+ Neues Gericht</button></div>
+ <div class="card">${S.dishes.length?S.dishes.map(d=>`<div class="ent"><div class="m"><b>${d.name}</b><br><small>${r(d.kcal)} kcal · P ${r(d.p)} · KH ${r(d.c)} · F ${r(d.f)}</small></div>
+ <button class="pri" onclick="useDish('${d.id}')">+ Heute</button><button class="sec" onclick="S.dishes=S.dishes.filter(x=>x.id!=='${d.id}');save();render()">✕</button></div>`).join(''):'<span class="mut">Noch keine Gerichte. Lege welche an oder speichere gescannte Mahlzeiten.</span>'}</div>`}
+function dForm(){$('#dform').innerHTML=`<input id="fn" placeholder="Name (z. B. Skyr-Bowl)"><div class="row"><div>kcal<input id="fk" type="number"></div><div>Protein g<input id="fp" type="number"></div></div>
+ <div class="row"><div>KH g<input id="fc" type="number"></div><div>Fett g<input id="ff" type="number"></div></div><button class="pri" onclick="const v=read();S.dishes.push({id:crypto.randomUUID(),name:v.name,kcal:v.kcal,p:v.p,c:v.c,f:v.f});s
